@@ -1,0 +1,17 @@
+models:
+  - title: Android Coder
+    provider: ollama
+    model: android-coder
+    apiBase: http://localhost:11434
+
+embeddingsProvider:
+  provider: ollama
+  model: nomic-embed-text
+  apiBase: http://localhost:11434
+
+contextProviders:
+  - name: codebase
+  - name: docs
+  - name: diff
+  - name: terminal
+  - name: problems

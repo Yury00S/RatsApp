@@ -5,10 +5,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -22,14 +19,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Divider
 import androidx.compose.material3.DividerDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -44,7 +39,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.apxnord.ratsapp.data.repository.toEntity
 import com.apxnord.ratsapp.domain.model.Rat
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -54,25 +48,43 @@ import java.util.Locale
 @Composable
 fun SummaryWidget(state: MainUiState) {
     Card(
-        modifier = Modifier.fillMaxWidth().padding(16.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text("Обзор стаи", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(
+                "Обзор стаи",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
             Spacer(modifier = Modifier.height(8.dp))
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
                 Column {
                     Text("${state.totalRats}", fontSize = 24.sp, fontWeight = FontWeight.Bold)
                     Text("Питомцев", fontSize = 12.sp)
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("${state.sumWeight.toInt()}г", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                    Text(
+                        "${state.sumWeight.toInt()}г",
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.Bold
+                    )
                     Text("Сум. вес", fontSize = 12.sp)
                 }
                 if (state.nextBirthday != null) {
                     Column(horizontalAlignment = Alignment.End) {
-                        Text("${state.nextBirthday.daysUntil} дн.", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                        Text(
+                            "${state.nextBirthday.daysUntil} дн.",
+                            fontSize = 24.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
                         Text("ДР ${state.nextBirthday.ratName}", fontSize = 12.sp, maxLines = 1)
                     }
                 }
@@ -154,7 +166,7 @@ fun RatExpandableCard(
                 }
             }
             // 📋 Раскрывающиеся детали
-            AnimatedVisibility (
+            AnimatedVisibility(
                 visible = isExpanded,
                 enter = fadeIn() + expandVertically(),
                 exit = fadeOut() + shrinkVertically()
@@ -199,18 +211,18 @@ fun RatExpandableCard(
                         )
                     }
 
-                    if (currentActivePrescription != null) {
-                        Card(
-                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)
-                        ) {
-                            Column(modifier = Modifier.padding(12.dp)) {
-                                Text("🩺 Текущее лечение", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
-                                Text("${currentActivePrescription.medicationName}: ${currentActivePrescription.dosage}", style = MaterialTheme.typography.bodyMedium)
-                                Text("до ${formatDate(currentActivePrescription.endDate)}", style = MaterialTheme.typography.bodySmall)
-                            }
-                        }
-                    }
+//                    if (currentActivePrescription != null) {
+//                        Card(
+//                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+//                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)
+//                        ) {
+//                            Column(modifier = Modifier.padding(12.dp)) {
+//                                Text("🩺 Текущее лечение", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+//                                Text("${currentActivePrescription.medicationName}: ${currentActivePrescription.dosage}", style = MaterialTheme.typography.bodyMedium)
+//                                Text("до ${formatDate(currentActivePrescription.endDate)}", style = MaterialTheme.typography.bodySmall)
+//                            }
+//                        }
+//                    }
                     // Дата рождения
                     Text(
                         "Дата рождения:",
